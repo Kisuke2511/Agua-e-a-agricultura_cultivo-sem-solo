@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Água e Agricultura - Cultivo Sem Solo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Frutiger', 'Trebuchet MS', sans-serif;
+            background: linear-gradient(135deg, #e8f7f5 0%, #c7e9e5 100%);
+            color: #2c5f5d;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header/Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #00a8a8 0%, #00d4d4 100%);
+            color: white;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            font-weight: 200;
+            letter-spacing: 1px;
+            opacity: 0.95;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 168, 168, 0.95);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 300;
+            letter-spacing: 1px;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 6rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about {
+            background: #f0fffe;
+        }
+
+        .curiosities {
+            background: linear-gradient(135deg, #e8f7f5 0%, #d4f1f0 100%);
+        }
+
+        .contact {
+            background: linear-gradient(135deg, #00a8a8 0%, #00d4d4 100%);
+            color: white;
+        }
+
+        section h2 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #00a8a8;
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .content-wrapper {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .content-wrapper p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            text-align: justify;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* Curiosities Grid */
+        .curiosities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .curiosity-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 168, 168, 0.1);
+            border-left: 4px solid #00a8a8;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .curiosity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 168, 168, 0.2);
+        }
+
+        .curiosity-card h3 {
+            color: #00a8a8;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .curiosity-card p {
+            font-size: 1rem;
+            color: #2c5f5d;
+            text-align: left;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a3a3a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            nav {
+                gap: 1rem;
+                flex-wrap: wrap;
+                padding: 0.8rem 1rem;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#hero">Início</a>
+        <a href="#about">Sobre</a>
+        <a href="#curiosities">Curiosidades</a>
+        <a href="#contact">Contato</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>Água e Agricultura</h1>
+            <p>Cultivo Sem Solo - O Futuro da Sustentabilidade</p>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="content-wrapper">
+            <h2>Sobre Cultivo Sem Solo</h2>
+            <p>
+                [Adicione aqui informações sobre cultivo sem solo - hidroponia, aeroponía e outras técnicas]
+            </p>
+            <p>
+                [Complemente com mais detalhes sobre os benefícios e aplicações da tecnologia]
+            </p>
+        </div>
+    </section>
+
+    <!-- Curiosities Section -->
+    <section class="curiosities" id="curiosities">
+        <h2>Curiosidades</h2>
+        <div class="curiosities-grid">
+            <div class="curiosity-card">
+                <h3>Curiosidade 1</h3>
+                <p>[Adicione um fato interessante sobre água e agricultura aqui]</p>
+            </div>
+            <div class="curiosity-card">
+                <h3>Curiosidade 2</h3>
+                <p>[Adicione outro fato curiosos relacionado ao tema]</p>
+            </div>
+            <div class="curiosity-card">
+                <h3>Curiosidade 3</h3>
+                <p>[Compartilhe mais informações fascinantes sobre o cultivo]</p>
+            </div>
+            <div class="curiosity-card">
+                <h3>Curiosidade 4</h3>
+                <p>[Continue adicionando curiosidades conforme necessário]</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="content-wrapper">
+            <h2>Entre em Contato</h2>
+            <p>
+                [Adicione informações de contato, redes sociais ou formulário aqui]
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Água e Agricultura - Cultivo Sem Solo. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
